@@ -245,17 +245,24 @@ function actualizarContador(){
     const diferencia = fechaObjetivo - ahora;
 
     if(diferencia <= 0){
-        document.getElementById("contador").innerHTML="¡Ya puedes abrir tu sorpresa! ❤️";
+        document.getElementById("contador").innerHTML =
+        "✨ Ya es 14 de febrero a la 1:00 AM ✨<br>Ya puedes abrir tu sorpresa mi amor ❤️";
         return;
     }
 
     const dias = Math.floor(diferencia/(1000*60*60*24));
     const horas = Math.floor((diferencia%(1000*60*60*24))/(1000*60*60));
     const minutos = Math.floor((diferencia%(1000*60*60))/(1000*60));
+    const segundos = Math.floor((diferencia%(1000*60))/1000);
 
-    document.getElementById("contador").innerHTML=
-    `Faltan ${dias} días ${horas}h ${minutos}m para el 14 de febrero 💕`;
+    document.getElementById("contador").innerHTML =
+    `⏳ Faltan <b>${dias}</b> días 
+     <b>${horas}</b>h 
+     <b>${minutos}</b>m 
+     <b>${segundos}</b>s 
+     para el 14 de febrero a la 1:00 AM 💖`;
 }
+
 setInterval(actualizarContador,1000);
 actualizarContador();
 
@@ -412,4 +419,5 @@ function lluviaCorazones(){
 
 </body>
 </html>
+
 
