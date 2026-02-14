@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Ti Amor❤️</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    text-align:center;
+    background: linear-gradient(to bottom, #ffdde1, #ee9ca7);
+    overflow-x:hidden;
+}
+
+/* RESPONSIVE */
+*{
+    box-sizing:border-box;
+}
+
+h1{ margin-top:20px; padding:0 10px; }
+
+#contador{
+    font-size:18px;
+    margin:10px;
+    font-weight:bold;
+    padding:0 10px;
+}
+
+button{
+    padding:12px 25px;
+    font-size:16px;
+    border:none;
+    border-radius:20px;
+    background:#ff4d6d;
+    color:white;
+    cursor:pointer;
+    margin:10px;
+    max-width:90%;
+}
+
+button:hover{
+    background:#e63956;
+}
+
+/* CARRUSEL AJUSTABLE */
+.carrusel{
+    margin:20px auto;
+    overflow:hidden;
+    border-radius:15px;
+    display:inline-block;
+    max-width:95%;
+}
+
+.carrusel img{
+    max-width:100%;
+    height:auto;
+    display:none;
+}
+
+/* MEMORAMA RESPONSIVE */
+#memorama{
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap:10px;
+    justify-content:center;
+    margin:20px auto;
+    max-width:360px;
+    padding:0 10px;
+}
+
+.carta{
+    width:100%;
+    aspect-ratio:1/1;
+    background:#fff;
+    border-radius:10px;
+    cursor:pointer;
+    position:relative;
+    transform-style:preserve-3d;
+    transition: transform 0.5s;
+}
+
+.carta.volteada{
+    transform: rotateY(180deg);
+}
+
+.cara{
+    position:absolute;
+    width:100%;
+    height:100%;
+    backface-visibility:hidden;
+    border-radius:10px;
+}
+
+.frente{
+    background:#ff4d6d;
+}
+
+.atras{
+    transform: rotateY(180deg);
+    background-size:cover;
+    background-position:center;
+}
+
+/* CONFETI */
+.confeti{
+    position:fixed;
+    width:10px;
+    height:10px;
+    top:0;
+    animation: caer 3s linear forwards;
+}
+
+@keyframes caer{
+    to{
+        transform: translateY(100vh) rotate(720deg);
+        opacity:0;
+    }
+}
+
+/* JUEGO 2 */
+#game2{
+    display:none;
+    margin-top:20px;
+}
+
+#areaJuego{
+    width:90%;
+    max-width:300px;
+    height:300px;
+    margin:auto;
+    background:white;
+    border-radius:15px;
+    position:relative;
+    overflow:hidden;
+}
+
+.corazon{
+    position:absolute;
+    font-size:25px;
+    cursor:pointer;
+}
+
+/* MENSAJE FINAL ANIMADO */
+#mensajeFinal{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.8);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    font-size:22px;
+    padding:20px;
+    opacity:0;
+    pointer-events:none;
+    transition: opacity 1s;
+}
+
+#mensajeFinal.mostrar{
+    opacity:1;
+    pointer-events:auto;
+}
+
+.mensajeContenido{
+    animation: zoom 1s ease;
+}
+
+@keyframes zoom{
+    from{ transform:scale(0.5); opacity:0; }
+    to{ transform:scale(1); opacity:1; }
+}
+
+/* LLUVIA CORAZONES */
+.lluvia{
+    position:fixed;
+    top:-10px;
+    font-size:20px;
+    animation: lluviaAnim 4s linear forwards;
+}
+
+@keyframes lluviaAnim{
+    to{
+        transform: translateY(110vh);
+        opacity:0;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<h1>💖 UNA SORPRESA PARA TI MI VIDA💖</h1>
+
+<div id="contador"></div>
+
+<div class="carrusel">
+    <img src="AMOR.jpg" style="display:block">
+    <img src="AMOR1.jpg">
+    <img src="AMOR2.jpg">
+    <img src="AMOR3.jpg">
+    <img src="AMOR4.jpg">
+    <img src="AMOR5.jpg">
+    <img src="AMOR6.jpg">
+</div>
+
+<button onclick="intentarAbrir()">Abrir sorpresa 💌</button>
+
+<div id="contenido" style="display:none">
+
+<h2>🧠 Memorama del Amor</h2>
+<div id="memorama"></div>
+
+<h2>💘 Juego 2: Atrapa los corazones</h2>
+<button onclick="iniciarJuego2()">Iniciar juego</button>
+<div id="game2">
+    <p>Puntos: <span id="puntos">0</span></p>
+    <div id="areaJuego"></div>
+</div>
+
+</div>
+
+<div id="mensajeFinal">
+    <div class="mensajeContenido">
+        FELICIDADES GANASTE TODOS LOS JUEGOS MI AMOR, TE AMO MUCHISISIMO MI VIDA, ESPERO Y TE ALLA GUSTADO ❤️
+    </div>
+</div>
+
+<audio id="musica" src="Djo - End of Beginning.mp3"></audio>
+
+<script>
+
+let memoramaCompletado = false;
+let juego2Completado = false;
+
+/* CONTADOR */
+function actualizarContador(){
+    const fechaObjetivo = new Date("2026-02-14T00:00:00");
+    const ahora = new Date();
+    const diferencia = fechaObjetivo - ahora;
+
+    if(diferencia <= 0){
+        document.getElementById("contador").innerHTML="¡Ya puedes abrir tu sorpresa! ❤️";
+        return;
+    }
+
+    const dias = Math.floor(diferencia/(1000*60*60*24));
+    const horas = Math.floor((diferencia%(1000*60*60*24))/(1000*60*60));
+    const minutos = Math.floor((diferencia%(1000*60*60))/(1000*60));
+
+    document.getElementById("contador").innerHTML=
+    `Faltan ${dias} días ${horas}h ${minutos}m para el 14 de febrero 💕`;
+}
+setInterval(actualizarContador,1000);
+actualizarContador();
+
+/* ABRIR */
+function intentarAbrir(){
+    const fechaObjetivo = new Date("2026-02-14T00:00:00");
+    const ahora = new Date();
+
+    if(ahora < fechaObjetivo){
+        alert("Mi amor 😘 aún no es 14 de febrero... pero quiero que sepas que eres lo más hermoso que me ha pasado 💖");
+        return;
+    }
+
+    document.getElementById("contenido").style.display="block";
+    document.getElementById("musica").play();
+}
+
+/* CARRUSEL */
+let index=0;
+const imagenes=document.querySelectorAll(".carrusel img");
+setInterval(()=>{
+    imagenes[index].style.display="none";
+    index=(index+1)%imagenes.length;
+    imagenes[index].style.display="block";
+},3000);
+
+/* MEMORAMA */
+const imagenesMemorama=[
+"AMOR.jpg","AMOR2.jpg","AMOR3.jpg","AMOR4.jpg",
+"AMOR5.jpg","AMOR6.jpg","AMOR7.jpg","AMOR1.jpg"
+];
+
+let cartas=[...imagenesMemorama,...imagenesMemorama];
+cartas.sort(()=>0.5-Math.random());
+
+const tablero=document.getElementById("memorama");
+let primera=null;
+let bloqueado=false;
+let pares=0;
+
+cartas.forEach(img=>{
+    const carta=document.createElement("div");
+    carta.classList.add("carta");
+
+    const frente=document.createElement("div");
+    frente.classList.add("cara","frente");
+
+    const atras=document.createElement("div");
+    atras.classList.add("cara","atras");
+    atras.style.backgroundImage=`url(${img})`;
+
+    carta.appendChild(frente);
+    carta.appendChild(atras);
+
+    carta.addEventListener("click",()=>{
+        if(bloqueado || carta.classList.contains("volteada")) return;
+
+        carta.classList.add("volteada");
+
+        if(!primera){
+            primera=carta;
+        }else{
+            if(primera.querySelector(".atras").style.backgroundImage === atras.style.backgroundImage){
+                alert("💖 ENCONTRASTE UN PAR MI VIDA 💖");
+                pares++;
+                if(pares===8){
+                    lanzarConfeti();
+                    memoramaCompletado=true;
+                    verificarVictoriaTotal();
+                }
+                primera=null;
+            }else{
+                bloqueado=true;
+                setTimeout(()=>{
+                    carta.classList.remove("volteada");
+                    primera.classList.remove("volteada");
+                    primera=null;
+                    bloqueado=false;
+                },1000);
+            }
+        }
+    });
+
+    tablero.appendChild(carta);
+});
+
+function lanzarConfeti(){
+    for(let i=0;i<100;i++){
+        const c=document.createElement("div");
+        c.classList.add("confeti");
+        c.style.left=Math.random()*100+"vw";
+        c.style.background=`hsl(${Math.random()*360},100%,50%)`;
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(),3000);
+    }
+}
+
+/* JUEGO 2 */
+let puntos=0;
+let intervalo;
+
+function iniciarJuego2(){
+    document.getElementById("game2").style.display="block";
+    puntos=0;
+    document.getElementById("puntos").innerText=puntos;
+
+    intervalo=setInterval(()=>{
+        const corazon=document.createElement("div");
+        corazon.classList.add("corazon");
+        corazon.innerHTML="❤️";
+        corazon.style.left=Math.random()*90+"%";
+        corazon.style.top=Math.random()*90+"%";
+
+        corazon.onclick=function(){
+            puntos++;
+            document.getElementById("puntos").innerText=puntos;
+            corazon.remove();
+            if(puntos===19){
+                clearInterval(intervalo);
+                lanzarConfeti();
+                juego2Completado=true;
+                verificarVictoriaTotal();
+            }
+        };
+
+        document.getElementById("areaJuego").appendChild(corazon);
+        setTimeout(()=>corazon.remove(),2000);
+
+    },800);
+}
+
+/* VERIFICAR VICTORIA TOTAL */
+function verificarVictoriaTotal(){
+    if(memoramaCompletado && juego2Completado){
+        document.getElementById("mensajeFinal").classList.add("mostrar");
+        lluviaCorazones();
+    }
+}
+
+/* LLUVIA CORAZONES */
+function lluviaCorazones(){
+    for(let i=0;i<60;i++){
+        const h=document.createElement("div");
+        h.classList.add("lluvia");
+        h.innerHTML="💖";
+        h.style.left=Math.random()*100+"vw";
+        h.style.animationDuration=(Math.random()*2+3)+"s";
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(),5000);
+    }
+}
+
+</script>
+
+</body>
+</html>
